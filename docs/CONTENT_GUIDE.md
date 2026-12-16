@@ -339,8 +339,10 @@ Add an object to `src/data/albums.json`:
   HTML `datetime` attribute.
 - `location`, `description`, `caption` and `credit` are optional and omitted cleanly when absent.
 - Photo order in the array is the display order.
-- Use only local files in `public/assets/images/`. The album page links each photograph to its
-  original local file; no JavaScript lightbox is required.
+- Use only local files in `public/assets/images/`. The album shows uncropped photographs and
+  links back to published reports that list it in `related_albums`. Select a photo to zoom,
+  use arrow keys or swipe to browse, and press Escape to close. Without JavaScript the
+  photo links open the original local files directly.
 
 Albums automatically populate the `/gallery/` cover grid, their album pages and the compact
 homepage preview. Categories with no albums do not appear as empty sections. Do not create an
