@@ -377,8 +377,9 @@ and pending group confirmation out of applicant-facing copy.
 - Group, institution, school and address details used across pages and metadata.
 - Email, telephone and official university URL.
 - The production domain used for canonicals, Open Graph URLs, the sitemap and robots file.
-- Hero slides: each slide has an image, alt text and optional caption. The homepage rotates
-  through them every five seconds, starting with the first entry.
+- Hero slides: each slide has an image, alt text and optional caption. The first slide appears on
+  load. The previous and next controls change slides manually. When the image belongs to an
+  album, the homepage shows the album title and links to the album with the full caption.
 - `homepage.newsLimit` (1–3, default 3), `homepage.featuredLimit` (currently 5),
   `homepage.galleryPreviewLimit` and `homepage.activityPreviewLimit` (1–3, default 3). Older
   news and activities remain on their respective archive pages.

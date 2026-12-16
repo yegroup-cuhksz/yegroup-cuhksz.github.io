@@ -294,8 +294,8 @@ If you have any questions, don’t hesitate to get in touch with us. Contact: Pr
 }
 ```
 
-Add the object to `hero.slides`. The first slide appears first; the carousel rotates every five
-seconds.
+Add the object to `hero.slides`. The first slide is shown by default. Readers can browse the
+others with the arrow buttons. A matching gallery photograph links to its album.
 
 Homepage limits:
 

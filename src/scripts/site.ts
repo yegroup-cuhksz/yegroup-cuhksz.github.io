@@ -34,117 +34,30 @@ if (menuToggle && siteNav) {
   });
 }
 
-const heroCarousel = document.querySelector<HTMLElement>('[data-hero-carousel]');
+const hero = document.querySelector<HTMLElement>('[data-hero-carousel]');
+const controls = hero?.querySelector<HTMLElement>('[data-hero-controls]');
 
-if (heroCarousel) {
-  const slides = Array.from(heroCarousel.querySelectorAll<HTMLElement>('[data-hero-slide]'));
-  const dots = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-hero-dot]'));
-  const prevButton = document.querySelector<HTMLButtonElement>('[data-hero-prev]');
-  const nextButton = document.querySelector<HTMLButtonElement>('[data-hero-next]');
-  const pauseButton = document.querySelector<HTMLButtonElement>('[data-hero-pause]');
-  const position = document.querySelector<HTMLElement>('[data-hero-position]');
-  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-  let timer: number | undefined;
-  let activeIndex = 0;
-  let userPaused = false;
-  let interactionPaused = false;
-  let completedCycle = false;
+if (hero && controls) {
+  const slides = hero.querySelectorAll<HTMLElement>('[data-hero-slide]');
+  const position = controls.querySelector<HTMLElement>('[data-hero-position]');
+  let current = 0;
 
-  const stop = () => {
-    if (timer !== undefined) {
-      window.clearInterval(timer);
-      timer = undefined;
-    }
-  };
-
-  const updateControls = () => {
-    dots.forEach((dot, index) => {
-      if (index === activeIndex) dot.setAttribute('aria-current', 'true');
-      else dot.removeAttribute('aria-current');
-    });
-    if (position) position.textContent = `${activeIndex + 1} / ${slides.length}`;
-    if (pauseButton) {
-      const paused = userPaused || completedCycle || reduceMotion.matches;
-      pauseButton.textContent = reduceMotion.matches ? 'Autoplay off' : paused ? 'Play' : 'Pause';
-      pauseButton.disabled = reduceMotion.matches;
-      pauseButton.setAttribute('aria-pressed', String(paused));
-      pauseButton.setAttribute(
-        'aria-label',
-        reduceMotion.matches
-          ? 'Autoplay off because reduced motion is requested'
-          : paused
-            ? 'Play slideshow'
-            : 'Pause slideshow',
-      );
-    }
-  };
-
-  const show = (nextIndex: number) => {
-    slides[activeIndex]?.classList.remove('is-active');
-    slides[activeIndex]?.setAttribute('aria-hidden', 'true');
-    activeIndex = (nextIndex + slides.length) % slides.length;
-    slides[activeIndex]?.classList.add('is-active');
-    slides[activeIndex]?.setAttribute('aria-hidden', 'false');
-    updateControls();
-  };
-
-  const canAutoplay = () =>
-    slides.length > 1 &&
-    !userPaused &&
-    !interactionPaused &&
-    !completedCycle &&
-    !reduceMotion.matches &&
-    !document.hidden;
-
-  const syncTimer = () => {
-    stop();
-    if (canAutoplay()) {
-      timer = window.setInterval(() => {
-        const nextIndex = activeIndex + 1;
-        if (nextIndex >= slides.length) {
-          show(0);
-          completedCycle = true;
-          syncTimer();
-          return;
-        }
-        show(nextIndex);
-      }, 5000);
-    }
-    updateControls();
-  };
-
-  const goTo = (nextIndex: number) => {
-    completedCycle = false;
-    show(nextIndex);
-    syncTimer();
-  };
-
-  prevButton?.addEventListener('click', () => goTo(activeIndex - 1));
-  nextButton?.addEventListener('click', () => goTo(activeIndex + 1));
-  dots.forEach((dot, index) => dot.addEventListener('click', () => goTo(index)));
-  pauseButton?.addEventListener('click', () => {
-    if (userPaused || completedCycle) {
-      userPaused = false;
-      completedCycle = false;
-    } else {
-      userPaused = true;
-    }
-    syncTimer();
-  });
-
-  if (slides.length > 1) {
-    heroCarousel.addEventListener('mouseenter', () => {
-      interactionPaused = true;
-      syncTimer();
-    });
-    heroCarousel.addEventListener('mouseleave', () => {
-      interactionPaused = false;
-      syncTimer();
-    });
-    document.addEventListener('visibilitychange', syncTimer);
-    reduceMotion.addEventListener('change', syncTimer);
-    syncTimer();
+  function step(delta: number) {
+    slides[current].hidden = true;
+    current = (current + delta + slides.length) % slides.length;
+    slides[current].hidden = false;
+    if (position) position.textContent = `${current + 1} / ${slides.length}`;
   }
+
+  controls.hidden = false;
+  controls.querySelector('[data-hero-prev]')?.addEventListener('click', () => step(-1));
+  controls.querySelector('[data-hero-next]')?.addEventListener('click', () => step(1));
+  controls.addEventListener('keydown', (event) => {
+    if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+      event.preventDefault();
+      step(event.key === 'ArrowLeft' ? -1 : 1);
+    }
+  });
 }
 
 const publicationControls = document.querySelector<HTMLElement>('[data-publication-controls]');
