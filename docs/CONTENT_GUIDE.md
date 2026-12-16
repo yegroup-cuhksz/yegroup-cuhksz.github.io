@@ -184,6 +184,10 @@ to `draft` or remove it before deploying unless the group approves it.
   build fails on unknown references.
 - Optional body text is plain text split into paragraphs on blank lines. Do not paste raw HTML.
 
+News and activity detail pages show linked albums and the source below the summary. A single
+album link displays the photo count. An image links to the original and appears next to the text
+on wide screens or below the body on small screens.
+
 Every published news item also receives a `/news/<slug>/` page, which is included in
 `sitemap.xml`. Remove or keep the record as `draft` while facts and dates are unconfirmed.
 
