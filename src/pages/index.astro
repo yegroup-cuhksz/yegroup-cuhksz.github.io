@@ -7,6 +7,7 @@ import NewsList from '../components/NewsList.astro';
 import GalleryPreview from '../components/GalleryPreview.astro';
 import ActivityList from '../components/ActivityList.astro';
 import LocalImage from '../components/LocalImage.astro';
+import { groupActivities } from '../lib/activityDates';
 import {
   albums,
   assertNewsReferences,
@@ -37,7 +38,8 @@ const slides = settings.hero.slides.map((slide) => ({
 }));
 const latestNews = publishedNews.slice(0, settings.homepage.newsLimit);
 const albumPreviews = albums.slice(0, settings.homepage.galleryPreviewLimit);
-const activityPreviews = publishedActivities.slice(0, settings.homepage.activityPreviewLimit);
+const { upcoming, past, undated } = groupActivities(publishedActivities, (item) => item.date);
+const activityPreviews = [...upcoming, ...past, ...undated].slice(0, settings.homepage.activityPreviewLimit);
 const memberSlugs = memberEntries.map((entry) => entry.data.slug);
 
 assertNewsReferences(news, {
@@ -221,11 +223,6 @@ const solarPaper = featuredPublications.find((item) => item.id === 'xenonnt-sola
         linkHref="/activities/"
         linkLabel="View all activities"
       />
-      <p class="activities-preview-intro">
-        The group hosts seminars on campus, gives talks beyond our university, and teaches
-        undergraduate students. Seminars, external talks and undergraduate lectures are collected
-        here.
-      </p>
       {
         activityPreviews.length > 0 ? (
           <ActivityList items={activityPreviews} compact />

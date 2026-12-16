@@ -1,21 +1,17 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import ActivityList from '../../components/ActivityList.astro';
-import { activityCategories, publishedActivities } from '../../lib/content';
+import { publishedActivities } from '../../lib/content';
+import { groupActivities, shenzhenDate } from '../../lib/activityDates';
 
-const categoryDescriptions: Record<string, string> = {
-  Seminar: 'Talks hosted by the group on campus.',
-  'External Talk': 'Talks given outside our university or group.',
-  'Undergraduate Lecture': 'Lectures for undergraduate students on campus.',
+const today = shenzhenDate();
+const groups = groupActivities(publishedActivities, (activity) => activity.date, today);
+const headings = {
+  upcoming: 'Today and upcoming',
+  past: 'Past activities',
+  undated: 'Activities without dates',
 };
-
-const groups = activityCategories.map((category) => ({
-  category,
-  id: `activity-group-${category.toLowerCase().replace(/\s+/g, '-')}`,
-  description: categoryDescriptions[category],
-  items: publishedActivities.filter((activity) => activity.category === category),
-}));
-const listedGroups = groups.filter((group) => group.items.length > 0);
+const periods = Object.keys(headings) as (keyof typeof headings)[];
 ---
 
 <BaseLayout
@@ -26,54 +22,43 @@ const listedGroups = groups.filter((group) => group.items.length > 0);
     <p class="eyebrow">Activities</p>
     <h1>Seminars, talks and teaching.</h1>
     <p class="lead">
-      This page brings together seminars hosted by the group, talks given outside our university,
-      and lectures for undergraduate students on campus.
+      Find seminars hosted by the group, talks outside our university and undergraduate lectures.
+      The schedule follows the calendar in Shenzhen.
     </p>
   </div>
 
-  <section class="container activity-overview" aria-labelledby="activity-overview-title">
-    <div class="activity-overview-heading">
-      <p class="eyebrow">Three kinds of activity</p>
-      <h2 id="activity-overview-title">What this page collects</h2>
-    </div>
-    <div class="activity-category-grid">
-      {
-        groups.map((group) => (
-          <article class="activity-category-card">
-            <h3>{group.category}</h3>
-            <p>{group.description}</p>
-          </article>
-        ))
-      }
-    </div>
-  </section>
-
-  <div class="container activities-archive">
-    {
-      listedGroups.length === 0 ? (
-        <div class="empty-state activities-empty">
-          <h2>No activities listed yet</h2>
-          <p>
-            Seminars hosted by the group, talks given outside our university, and lectures for
-            undergraduate students on campus will appear here when details are available.
-          </p>
+  <div class="container activities-archive" data-day={today}>
+    {publishedActivities.length === 0 && (
+      <div class="empty-state activities-empty">
+        <h2>No activities listed yet</h2>
+      </div>
+    )}
+    {periods.map((period) => (
+      <section class="activity-group" data-period={period} aria-labelledby={period} hidden={!groups[period].length}>
+        <div class="activity-group-heading">
+          <h2 id={period}>{headings[period]}</h2>
+          <span><b>{groups[period].length}</b> listed</span>
         </div>
-      ) : (
-        <>
-          <h2 class="visually-hidden">Published activities</h2>
-          {listedGroups.map((group) => (
-            <section class="activity-group" aria-labelledby={group.id}>
-              <div class="activity-group-heading">
-                <h2 id={group.id}>{group.category}</h2>
-                <span>
-                  {group.items.length} {group.items.length === 1 ? 'activity' : 'activities'}
-                </span>
-              </div>
-              <ActivityList items={group.items} />
-            </section>
-          ))}
-        </>
-      )
-    }
+        <ActivityList items={groups[period]} />
+      </section>
+    ))}
   </div>
 </BaseLayout>
+
+<script>
+  import { groupActivities, shenzhenDate } from '../../lib/activityDates';
+
+  // A static page can outlive the dates of the events on it.
+  const archive = document.querySelector<HTMLElement>('.activities-archive')!;
+  const today = shenzhenDate();
+  if (archive.dataset.day !== today) {
+    const rows = [...archive.querySelectorAll<HTMLElement>('.activity-item')];
+    const groups = groupActivities(rows, (row) => row.querySelector('time')?.dateTime, today);
+    for (const [period, items] of Object.entries(groups)) {
+      const section = archive.querySelector<HTMLElement>(`[data-period="${period}"]`)!;
+      section.hidden = !items.length;
+      section.querySelector('ul')!.replaceChildren(...items);
+      section.querySelector('.activity-group-heading b')!.textContent = String(items.length);
+    }
+  }
+</script>

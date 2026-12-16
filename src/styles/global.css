@@ -2066,14 +2066,6 @@ ol {
   border-top: 1px solid var(--line);
 }
 
-.activities-preview-intro {
-  max-width: 720px;
-  margin-top: -12px;
-  margin-bottom: 28px;
-  font-size: 14px;
-  line-height: 1.85;
-}
-
 .activities-preview-note {
   max-width: 680px;
   margin-top: 20px;
@@ -2106,7 +2098,7 @@ ol {
   gap: 3px;
   padding-top: 5px;
   color: var(--accent);
-  font-size: 11px;
+  font-size: 14px;
   font-weight: 650;
   letter-spacing: 0.04em;
   line-height: 1.55;
@@ -2148,7 +2140,7 @@ ol {
 .activity-meta {
   margin-top: 8px;
   color: var(--muted);
-  font-size: 11px;
+  font-size: 14px;
   line-height: 1.7;
 }
 
@@ -2178,32 +2170,17 @@ ol {
   line-height: 1.75;
 }
 
-.activity-overview {
-  padding-bottom: 52px;
-}
-
-.activity-overview-heading {
-  margin-bottom: 22px;
-}
-
-.activity-overview-heading h2 {
-  font-size: clamp(1.7rem, 2.6vw, 2.2rem);
-}
-
 .activities-archive {
   padding-bottom: 60px;
 }
 
 .activity-group {
-  padding-block: 36px 42px;
+  padding-bottom: 42px;
 }
 
-.activity-group + .activity-group {
+.activity-group:not([hidden]) ~ .activity-group:not([hidden]) {
   border-top: 1px solid var(--line);
-}
-
-.activity-group:first-of-type {
-  padding-top: 0;
+  padding-top: 36px;
 }
 
 .activity-group-heading {
@@ -2220,7 +2197,7 @@ ol {
 
 .activity-group-heading span {
   color: var(--muted);
-  font-size: 11px;
+  font-size: 14px;
 }
 
 .not-found {
@@ -2640,12 +2617,6 @@ ol {
 
   .activity-category-grid {
     grid-template-columns: 1fr;
-  }
-
-  .activity-group-heading {
-    align-items: flex-start;
-    flex-direction: column;
-    gap: 6px;
   }
 
   .research-overview-card {

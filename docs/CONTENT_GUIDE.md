@@ -238,6 +238,11 @@ local images and unknown album references fail validation. `published` means the
 editorially visible; it does not by itself prove that an event took place. Drafts never appear on
 the homepage, `/activities/`, detail routes or `sitemap.xml`.
 
+The archive shows today and future dates first (nearest first), past dates next (newest
+first), then undated records. Empty groups are hidden. The cutoff is midnight in Shenzhen.
+The homepage preview uses this order at build time. The archive also refreshes the groups
+when opened with JavaScript on a later day.
+
 The following examples are copyable templates, not real activities. Replace every placeholder
 value before publishing and keep the record as `draft` until the details are confirmed.
 

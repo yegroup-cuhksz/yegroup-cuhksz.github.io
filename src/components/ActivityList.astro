@@ -1,6 +1,6 @@
 ---
 import type { Activity } from '../lib/content';
-import { formatIsoDate } from '../lib/content';
+import { formatIsoDate, publishedActivities } from '../lib/content';
 
 interface Props {
   items: Activity[];
@@ -13,12 +13,16 @@ const { items, compact = false } = Astro.props;
 <ul class:list={['activity-list', { compact }]}>
   {
     items.map((activity) => {
+      // Retain existing category fragment links on the first corresponding record.
+      const anchor = !compact && publishedActivities.find((item) => item.category === activity.category) === activity
+        ? `activity-group-${activity.category.toLowerCase().replace(/\s+/g, '-')}`
+        : undefined;
       const speaker = activity.speaker
         ? `Speaker: ${activity.speaker}${activity.affiliation ? `, ${activity.affiliation}` : ''}`
         : activity.affiliation;
       const meta = [speaker, activity.venue].filter(Boolean);
       return (
-        <li class:list={['activity-item', { 'activity-item-wide': !activity.date && !activity.time }]}>
+        <li id={anchor} class:list={['activity-item', { 'activity-item-wide': !activity.date && !activity.time }]}>
           {(activity.date || activity.time) && (
             <div class="activity-when">
               {activity.date && <time datetime={activity.date}>{formatIsoDate(activity.date)}</time>}
