@@ -1,5 +1,19 @@
 [
   {
+    "slug": "mepa-2026",
+    "title": "CUHK-Shenzhen hosts MEPA 2026",
+    "date": "2026-12-16",
+    "category": "Workshop",
+    "summary": "Our group helped organize the Workshop on Multi-front Exotic phenomena in Particle and Astrophysics (MEPA 2026), held at CUHK-Shenzhen from 11 to 14 December 2026.",
+    "status": "published",
+    "body": "Prof. Jingqiang Ye opened two days of scientific sessions on 12 December. The first plenary session covered quantum entanglement in high-energy physics, quantum information at particle colliders and the use of pulsar timing to study pairs of supermassive black holes.\n\nTwo talks that afternoon highlighted how liquid xenon detectors can probe different signals. One described a search for magnetic inelastic dark matter with XENONnT. The other explored how PandaX-4T could detect the faint background of neutrinos from past supernovae.",
+    "image": "/assets/images/activity_photo/mepa-2026/poster.jpg",
+    "image_alt": "MEPA 2026 poster showing the workshop dates, scientific topics, speakers and organizers at CUHK-Shenzhen.",
+    "related_albums": ["mepa-2026"],
+    "source_url": "https://indico.ihep.ac.cn/event/30088/",
+    "source_label": "MEPA 2026 programme and materials on Indico"
+  },
+  {
     "slug": "xenonnt-solar-pp-preview",
     "title": "XENONnT measures low-energy solar pp neutrinos through electron scattering",
     "date": "2026-08-31",
