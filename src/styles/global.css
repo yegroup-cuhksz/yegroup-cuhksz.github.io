@@ -996,7 +996,7 @@ ol {
   flex-wrap: wrap;
   gap: 10px 26px;
   margin-top: 26px;
-  font-size: 12px;
+  font-size: 14px;
 }
 
 .page-intro .anchor-links a {
@@ -1141,7 +1141,7 @@ ol {
 }
 
 .members-section {
-  padding-bottom: 64px;
+  padding-bottom: 0;
 }
 
 .member-group {
@@ -1163,22 +1163,63 @@ ol {
 
 .member-group-heading span {
   color: var(--muted);
-  font-size: 11px;
+  font-size: 13px;
+  flex-shrink: 0;
 }
 
 .members-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 46px 30px;
+  gap: 34px 30px;
 }
 
-.member-card {
+.member-card,
+.member-info {
   min-width: 0;
+}
+
+.member-card:only-child {
+  grid-column: 1 / -1;
+}
+
+.member-intro,
+.profile-intro {
+  margin-top: 12px;
+  font-size: 15px;
+  line-height: 1.65;
+}
+
+.profile-intro {
+  max-width: 70ch;
+  margin-bottom: 28px;
+  font-size: 17px;
+}
+
+@media (min-width: 601px) {
+  .member-card:only-child {
+    display: grid;
+    grid-template-columns: minmax(175px, 24%) minmax(0, 640px);
+    align-items: center;
+    gap: clamp(28px, 5vw, 64px);
+  }
+
+  .member-card:only-child .member-role {
+    margin-top: 0;
+  }
+
+  .member-card:only-child h3 {
+    font-size: clamp(2rem, 3vw, 2.7rem);
+  }
+
+  .member-card:only-child .member-intro {
+    font-size: 17px;
+  }
 }
 
 .member-photo {
   position: relative;
   display: grid;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
   overflow: hidden;
   aspect-ratio: 4 / 4.6;
   place-items: center;
@@ -1194,6 +1235,7 @@ ol {
 .member-photo picture,
 .profile-photo picture {
   display: grid;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
   width: 100%;
   height: 100%;
   place-items: center;
@@ -1226,7 +1268,7 @@ ol {
 .member-role {
   margin-top: 16px;
   color: var(--accent);
-  font-size: 10px;
+  font-size: 11px;
   font-weight: 700;
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -1243,7 +1285,7 @@ ol {
   margin-top: 4px;
   color: var(--muted);
   font-family: var(--sans);
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 400;
   letter-spacing: 0.04em;
 }
@@ -1260,7 +1302,7 @@ ol {
 .member-cv {
   max-width: 100%;
   overflow-wrap: anywhere;
-  font-size: 11px;
+  font-size: 14px;
 }
 
 .member-email {
@@ -1274,13 +1316,13 @@ ol {
 
 .member-office {
   color: var(--muted);
-  font-size: 11px;
+  font-size: 14px;
 }
 
 .alumni-inline-intro {
   max-width: 640px;
   margin-bottom: 18px;
-  font-size: 13px;
+  font-size: 15px;
 }
 
 .alumni-list-inline {
@@ -1310,6 +1352,7 @@ ol {
 
 .profile-photo {
   display: grid;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
   width: 100%;
   max-height: 430px;
   aspect-ratio: 4 / 4.8;
@@ -1339,7 +1382,7 @@ ol {
 .profile-contact a,
 .profile-contact p {
   overflow-wrap: anywhere;
-  font-size: 12px;
+  font-size: 14px;
 }
 
 .profile-contact a {
@@ -1358,7 +1401,7 @@ ol {
 }
 
 .profile-links a {
-  font-size: 12px;
+  font-size: 14px;
 }
 
 .profile-bio h1 {
@@ -1405,12 +1448,12 @@ ol {
   padding-block: 24px;
 }
 
-.alumni-row h2 {
+.alumni-row :is(h2, h3) {
   font-size: 1.55rem;
 }
 
 .alumni-row p {
-  font-size: 12px;
+  font-size: 15px;
   line-height: 1.75;
 }
 
@@ -2565,15 +2608,28 @@ ol {
   }
 
   .members-grid {
-    gap: 30px 16px;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 28px;
+  }
+
+  .member-card {
+    display: grid;
+    grid-template-columns: 32% minmax(0, 1fr);
+    gap: 16px;
+    align-items: start;
   }
 
   .member-photo {
     aspect-ratio: 3 / 4;
   }
 
+  .member-intro {
+    margin-top: 8px;
+    font-size: 14px;
+  }
+
   .member-role {
-    margin-top: 12px;
+    margin-top: 0;
     font-size: 10px;
   }
 
@@ -2585,7 +2641,7 @@ ol {
   .member-email,
   .member-office,
   .member-cv {
-    font-size: 11px;
+    font-size: 13px;
   }
 
   .photo-arrow {
@@ -2619,7 +2675,7 @@ ol {
     padding-block: 18px;
   }
 
-  .alumni-row h2 {
+  .alumni-row :is(h2, h3) {
     font-size: 1.4rem;
   }
 

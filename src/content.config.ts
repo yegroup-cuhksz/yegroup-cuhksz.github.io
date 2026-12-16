@@ -59,6 +59,7 @@ const members = defineCollection({
       name: z.string().min(1),
       chinese: z.string().min(1).optional(),
       role: z.string().min(1),
+      intro: z.string().trim().min(1).optional(),
       group: z.string().min(1),
       group_order: z.number().int().nonnegative(),
       sort_order: z.number().int().nonnegative(),

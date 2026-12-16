@@ -75,6 +75,7 @@ const portraitAlt =
       <p class="eyebrow">Profile</p>
       <h1>{member.data.name}</h1>
       {member.data.chinese && <p class="profile-chinese">{member.data.chinese}</p>}
+      {member.data.intro && <p class="profile-intro">{member.data.intro}</p>}
       <div class="prose">
         <Content />
       </div>

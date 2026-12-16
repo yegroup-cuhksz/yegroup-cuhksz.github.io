@@ -514,6 +514,7 @@ for (const filename of memberFiles) {
       'name',
       'chinese',
       'role',
+      'intro',
       'group',
       'group_order',
       'sort_order',
@@ -537,6 +538,7 @@ for (const filename of memberFiles) {
   }
   requireString(data, 'name', fileLabel);
   requireString(data, 'role', fileLabel);
+  if (data.intro !== undefined) requireString(data, 'intro', fileLabel);
   requireString(data, 'group', fileLabel);
   requireNumber(data, 'group_order', fileLabel, { integer: true, min: 0 });
   requireNumber(data, 'sort_order', fileLabel, { integer: true, min: 0 });

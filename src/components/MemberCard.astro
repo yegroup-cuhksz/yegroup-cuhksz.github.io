@@ -17,18 +17,21 @@ const initial = data.name.charAt(0);
       <LocalImage
         src={data.portrait}
         alt={data.portrait_alt ?? `Portrait of ${data.name}`}
-        sizes="(max-width: 600px) 45vw, (max-width: 900px) 30vw, 280px"
+        sizes="auto, (max-width: 820px) 50vw, 380px"
       />
     ) : (
       <span class="member-photo-fallback" aria-hidden="true">{initial}</span>
     )}
     <span class="photo-arrow" aria-hidden="true">→</span>
   </a>
-  <p class="member-role">{data.role}</p>
-  <h3><a href={`/${data.slug}/`}>{data.name}</a>{data.chinese ? <span class="chinese-name">{data.chinese}</span> : null}</h3>
-  <div class="member-details">
-    {data.email ? <a class="member-email" href={`mailto:${data.email}`}>{data.email}</a> : null}
-    {data.office ? <p class="member-office">Office: {data.office}</p> : null}
-    {data.cv ? <a class="member-cv" href={data.cv}>Curriculum vitae (PDF)</a> : null}
+  <div class="member-info">
+    <p class="member-role">{data.role}</p>
+    <h3><a href={`/${data.slug}/`}>{data.name}</a>{data.chinese ? <span class="chinese-name">{data.chinese}</span> : null}</h3>
+    {data.intro && <p class="member-intro">{data.intro}</p>}
+    <div class="member-details">
+      {data.email ? <a class="member-email" href={`mailto:${data.email}`}>{data.email}</a> : null}
+      {data.office ? <p class="member-office">Office: {data.office}</p> : null}
+      {data.cv ? <a class="member-cv" href={data.cv}>Curriculum vitae (PDF)</a> : null}
+    </div>
   </div>
 </article>

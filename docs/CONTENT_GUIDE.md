@@ -58,6 +58,10 @@ must be omitted rather than filled with placeholder values. `portrait_alt` is re
 portrait is provided. Prefer a portrait that does not require cropping; the layouts use
 `object-fit: contain` for member images.
 
+An optional plain-text `intro` gives one approved sentence about work or research interests.
+It appears on the People card and above the full biography. Keep that sentence in one place
+and omit the field when there is no approved introduction.
+
 `group` is the heading shown on the People page and `group_order` controls section order. Existing
 group names are “Principal Investigator”, “Postdoctoral Researchers”, “PhD Students”,
 “Undergraduate / BSc Students” and “Administrative / Support Staff”. A new group name requires only

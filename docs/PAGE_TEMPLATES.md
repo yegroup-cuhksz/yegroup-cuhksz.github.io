@@ -48,6 +48,8 @@ Biography paragraph. Keep it factual and approved by the person or the PI.
 
 - Required: `slug`, `name`, `role`, `group`, `group_order`, `sort_order`.
 - `chinese`, `email`, `office`, `profile_portrait`, `cv` and `links` are optional.
+- Optional `intro` is one approved sentence shared by the directory card and the profile.
+  Omit it if unavailable and avoid repeating it in the Markdown body.
 - `portrait_alt` is required when `portrait` is set; `profile_portrait_alt` is required when
   `profile_portrait` is set.
 - Use the existing group names: `Principal Investigator`, `Postdoctoral Researchers`,

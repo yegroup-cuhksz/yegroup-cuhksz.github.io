@@ -17,6 +17,7 @@ for (const member of members) {
   seen.add(member.data.slug);
 }
 
+const groupId = (group: string) => `group-${group.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`;
 const groups = new Map<string, typeof members>();
 for (const member of members) {
   const current = groups.get(member.data.group) ?? [];
@@ -31,19 +32,23 @@ for (const member of members) {
 >
   <div class="container page-intro">
     <p class="eyebrow">People</p>
-    <h1>A small group with a broad experimental programme.</h1>
+    <h1>Meet the group.</h1>
     <p class="lead">
       {members.length} current members contribute to the group’s research, detector work and
       academic life. Select a profile for education, background and contact details.
     </p>
+    <nav class="anchor-links" aria-label="People by group">
+      {[...groups.keys()].map((group) => <a href={`#${groupId(group)}`}>{group}</a>)}
+      <a href="#alumni-heading">Alumni</a>
+    </nav>
   </div>
 
   <div class="container members-section">
     {
       [...groups.entries()].map(([group, groupMembers]) => (
-        <section class="member-group" aria-labelledby={`group-${group.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`}>
+        <section class="member-group" aria-labelledby={groupId(group)}>
           <div class="member-group-heading">
-            <h2 id={`group-${group.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`}>{group}</h2>
+            <h2 id={groupId(group)}>{group}</h2>
             <span>{groupMembers.length} member{groupMembers.length === 1 ? '' : 's'}</span>
           </div>
           <div class="members-grid">
@@ -73,7 +78,7 @@ for (const member of members) {
         <ol class="alumni-list alumni-list-inline">
           {alumni.map((person) => (
             <li class="alumni-row">
-              <h2>{person.name}</h2>
+              <h3>{person.name}</h3>
               <p class="alumni-role">{person.period ? `${person.role} · ${person.period}` : person.role}</p>
               {person.destination && <p>{person.destination}</p>}
             </li>
