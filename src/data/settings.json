@@ -15,6 +15,11 @@
     "Shenzhen 518172, China"
   ],
   "universityUrl": "https://www.cuhk.edu.cn/en",
+  "campusMapUrl": "https://www.cuhk.edu.cn/en/page/4908",
+  "metro": [
+    "Line 16 · Universiade Center Station",
+    "Lines 3 and 14 · Universiade Station"
+  ],
   "homepage": {
     "newsLimit": 3,
     "featuredLimit": 5,

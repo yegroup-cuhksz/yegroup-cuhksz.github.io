@@ -293,6 +293,8 @@ if (settings) {
       'phone',
       'address',
       'universityUrl',
+      'campusMapUrl',
+      'metro',
       'homepage',
       'hero',
       'socialImage',
@@ -312,6 +314,8 @@ if (settings) {
   }
   requireString(settings, 'domain', 'settings.json', { url: true });
   requireString(settings, 'universityUrl', 'settings.json', { url: true });
+  requireString(settings, 'campusMapUrl', 'settings.json', { url: true });
+  requireArray(settings, 'metro', 'settings.json');
   if (!validEmail(settings.email)) fail('settings.json.email: must be a valid email address');
   const dial = typeof settings.phone === 'string' ? phoneDial(settings.phone) : '';
   if (!dial) {

@@ -400,6 +400,8 @@ and pending group confirmation out of applicant-facing copy.
 
 - Group, institution, school and address details used across pages and metadata.
 - Email, telephone and official university URL.
+- `campusMapUrl` links to university directions on Contact. Keep the `metro` list of
+  lines and station names consistent with that guide.
 - The production domain used for canonicals, Open Graph URLs, the sitemap and robots file.
 - Hero slides: each slide has an image, alt text and optional caption. The first slide appears on
   load. The previous and next controls change slides manually. When the image belongs to an
