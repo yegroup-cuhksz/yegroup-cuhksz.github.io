@@ -86,6 +86,8 @@ Full Markdown description. Use plain paragraphs; do not paste raw HTML.
 
 - Required: `slug`, `title`, `image`, `image_alt`, `summary`, `order`.
 - `location`, `goals`, `links` and `contributions` are optional.
+- Optional `related_publications` and `related_news` arrays link existing paper IDs and
+  published news slugs. Exclude drafts and editorial previews.
 - Omit optional fields entirely when unknown; do not use placeholder values.
 - A new research record appears automatically; no page template edit is needed.
 

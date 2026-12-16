@@ -147,6 +147,11 @@ Full Markdown description.
 omitted entirely when `contributions` is absent; do not add empty headings. The Research page
 loops over every record, so a new project needs no page edit.
 
+Use optional `related_publications` (publication IDs) and `related_news` (published news slugs)
+to link results. Drafts and editorial previews cannot be selected. The People links use profiles
+that already link to the same experiment URL. Put the longer background and references in the
+Markdown body, which readers can expand below the results.
+
 ## Publishing news
 
 Add an object to `src/data/news.json`. It currently contains one user-requested Solar pp

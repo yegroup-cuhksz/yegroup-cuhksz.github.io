@@ -8,6 +8,8 @@ location: Sanmen nuclear reactor, Sanmen, China
 order: 2
 goals:
   - Investigate coherent elastic neutrino-nucleus scattering (CEvNS) of reactor antineutrinos off xenon atomic nuclei.
+related_publications:
+  - relics-experiment-2024
 links:
   - label: RELICS on arXiv
     url: https://arxiv.org/abs/2405.05554

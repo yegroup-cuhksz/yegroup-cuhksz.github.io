@@ -104,6 +104,8 @@ const research = defineCollection({
       order: z.number().int().nonnegative(),
       goals: z.array(z.string().min(1)).optional(),
       contributions: z.array(z.string().min(1)).optional(),
+      related_publications: z.array(slug).min(1).optional(),
+      related_news: z.array(slug).min(1).optional(),
       links: z.array(link).optional(),
     })
     .strict(),
