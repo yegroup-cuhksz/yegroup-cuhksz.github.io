@@ -1,5 +1,32 @@
 [
   {
+    "slug": "mepa-2026",
+    "title": "MEPA 2026 at CUHK-Shenzhen",
+    "category": "Workshop",
+    "date": "2026-12-12",
+    "date_precision": "day",
+    "location": "CUHK-Shenzhen",
+    "description": "The first day of talks at the Workshop on Multi-front Exotic phenomena in Particle and Astrophysics, held from 11 to 14 December 2026.",
+    "cover": "/assets/images/activity_photo/mepa-2026/group.webp",
+    "photos": [
+      {
+        "image": "/assets/images/activity_photo/mepa-2026/group.webp",
+        "alt": "Workshop participants standing in rows on outdoor steps in front of the MEPA 2026 banner.",
+        "caption": "MEPA 2026 participants after the first plenary session."
+      },
+      {
+        "image": "/assets/images/activity_photo/mepa-2026/registration.webp",
+        "alt": "Three organizers behind a registration table with a CUHK-Shenzhen School of Science and Engineering banner.",
+        "caption": "The local organizing team at the registration desk."
+      },
+      {
+        "image": "/assets/images/activity_photo/mepa-2026/opening.webp",
+        "alt": "Prof. Jingqiang Ye holding a microphone and pointing toward the projection screen.",
+        "caption": "Prof. Jingqiang Ye opens the scientific sessions on 12 December."
+      }
+    ]
+  },
+  {
     "slug": "xenon-collaboration-meeting-2026-beijing",
     "title": "XENON Collaboration Meeting 2026, Beijing",
     "category": "Conference",

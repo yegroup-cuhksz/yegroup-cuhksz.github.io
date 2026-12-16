@@ -38,7 +38,7 @@ const { album } = Astro.props;
       album.photos.map((photo) => (
         <figure class="album-photo">
           <a href={photo.image} aria-label={`View full-size photograph${photo.caption ? `: ${photo.caption}` : ''}`}>
-            <LocalImage src={photo.image} alt={photo.alt} sizes="(max-width: 600px) 100vw, 48vw" />
+            <LocalImage src={photo.image} alt={photo.alt} sizes="auto, (max-width: 1200px) 100vw, 1200px" />
           </a>
           {(photo.caption || photo.credit) && (
             <figcaption>
