@@ -17,7 +17,7 @@ const { items, compact = false, linked = true } = Astro.props;
       <li class="news-item">
         <time datetime={item.date}>{formatNewsDate(item)}</time>
         <div class="news-item-content">
-          <p class="news-category">{item.category}</p>
+          {!compact && <p class="news-category">{item.category}</p>}
           {item.editorial_preview && (
             <p class="news-preview-note">
               <strong>Editorial preview.</strong>{' '}
@@ -27,7 +27,7 @@ const { items, compact = false, linked = true } = Astro.props;
           <h3>
             {linked ? <a href={`/news/${item.slug}/`}>{item.title}</a> : item.title}
           </h3>
-          <p>{item.summary}</p>
+          {!compact && <p>{item.summary}</p>}
           {item.event_date && item.event_date !== item.date && (
             <p class="news-event-date">Event date: {formatNewsDate({ ...item, date: item.event_date })}</p>
           )}

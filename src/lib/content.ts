@@ -32,6 +32,8 @@ export interface Settings {
   phone: string;
   address: string[];
   universityUrl: string;
+  campusMapUrl: string;
+  metro: string[];
   homepage: HomepageSettings;
   hero: {
     slides: HeroSlide[];
@@ -321,10 +323,11 @@ function validateSettings(value: unknown): value is Settings {
     'email',
     'phone',
     'universityUrl',
+    'campusMapUrl',
     'socialImage',
   ]) {
     expectString(item[key], `settings.json: ${key}`, {
-      url: key === 'domain' || key === 'universityUrl',
+      url: key === 'domain' || key === 'universityUrl' || key === 'campusMapUrl',
     });
   }
   if (expectString(item.email, 'settings.json: email') && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(item.email as string)) {
@@ -337,6 +340,7 @@ function validateSettings(value: unknown): value is Settings {
       errors.push(`settings.json: phone: ${error instanceof Error ? error.message : String(error)}`);
     }
   }
+  expectStringArray(item.metro, 'settings.json: metro', false);
   if (!Array.isArray(item.address) || item.address.length === 0 || item.address.some((line) => typeof line !== 'string' || !line.trim())) {
     errors.push('settings.json: address must be a non-empty array of strings');
   }

@@ -1,0 +1,183 @@
+---
+interface Props {
+  multiple: boolean;
+}
+
+const { multiple } = Astro.props;
+---
+
+<dialog id="photo-viewer" aria-label="Photo viewer">
+  <div class="toolbar">
+    <span data-position aria-live="polite"></span>
+    <a data-original>Original ↗</a>
+    <button type="button" data-zoom aria-pressed="false">Zoom</button>
+    <button type="button" data-close autofocus>Close</button>
+  </div>
+  <div class="viewport" tabindex="0" aria-label="Photograph"></div>
+  <div class="caption">
+    {multiple && <button type="button" data-prev aria-label="Previous photo">←</button>}
+    <p aria-live="polite"></p>
+    {multiple && <button type="button" data-next aria-label="Next photo">→</button>}
+  </div>
+</dialog>
+
+<script>
+  const viewer = document.querySelector<HTMLDialogElement>('#photo-viewer')!;
+  const links = [...document.querySelectorAll<HTMLAnchorElement>('[data-photo]')];
+  const viewport = viewer.querySelector<HTMLElement>('.viewport')!;
+  const zoom = viewer.querySelector<HTMLButtonElement>('[data-zoom]')!;
+  let trigger: HTMLAnchorElement;
+  let current = 0;
+  let zoomed = false;
+
+  function setZoom(value: boolean) {
+    zoomed = value;
+    zoom.setAttribute('aria-pressed', String(value));
+    const picture = viewport.querySelector('picture')!;
+    const image = picture.querySelector('img')!;
+    const ratio = Number(image.getAttribute('width')) / Number(image.getAttribute('height'));
+    const fit = Math.min(viewport.clientWidth, viewport.clientHeight * ratio);
+    picture.style.width = value ? fit * 2 + 'px' : '';
+    picture.querySelector('source')!.sizes = value ? '200vw' : '100vw';
+    viewport.scrollLeft = (viewport.scrollWidth - viewport.clientWidth) / 2;
+    viewport.scrollTop = (viewport.scrollHeight - viewport.clientHeight) / 2;
+  }
+
+  function show(index: number) {
+    current = (index + links.length) % links.length;
+    const link = links[current];
+    const picture = link.querySelector('picture')!.cloneNode(true) as HTMLPictureElement;
+    const image = picture.querySelector('img')!;
+    image.loading = 'eager';
+    viewer.querySelector<HTMLAnchorElement>('[data-original]')!.href = link.href;
+    viewer.querySelector('[data-position]')!.textContent = `${current + 1} / ${links.length}`;
+    viewer.querySelector('p')!.textContent =
+      link.parentElement?.querySelector('figcaption')?.innerText || image.alt;
+    viewport.replaceChildren(picture);
+    setZoom(false);
+  }
+
+  if (typeof viewer.showModal === 'function') {
+    links.forEach((link, index) => link.addEventListener('click', (event) => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.button !== 0) return;
+      event.preventDefault();
+      trigger = link;
+      viewer.showModal();
+      show(index);
+    }));
+    viewer.querySelector('[data-close]')!.addEventListener('click', () => viewer.close());
+    viewer.addEventListener('close', () => trigger.focus({ preventScroll: true }));
+    viewer.querySelector('[data-prev]')?.addEventListener('click', () => show(current - 1));
+    viewer.querySelector('[data-next]')?.addEventListener('click', () => show(current + 1));
+    zoom.addEventListener('click', () => setZoom(!zoomed));
+    viewer.addEventListener('keydown', (event) => {
+      if (links.length < 2 || (zoomed && event.target === viewport)) return;
+      if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+        event.preventDefault();
+        show(current + (event.key === 'ArrowLeft' ? -1 : 1));
+      }
+    });
+
+    let start: Touch | undefined;
+    viewport.addEventListener('touchstart', (event) => {
+      start = !zoomed && event.touches.length === 1 ? event.touches[0] : undefined;
+    });
+    viewport.addEventListener('touchend', (event) => {
+      if (!start || links.length < 2) return;
+      const dx = event.changedTouches[0].clientX - start.clientX;
+      const dy = event.changedTouches[0].clientY - start.clientY;
+      if (Math.abs(dx) > Math.max(50, Math.abs(dy) * 1.5)) show(current + (dx < 0 ? 1 : -1));
+      start = undefined;
+    });
+  }
+</script>
+
+<style>
+  :global(body:has(#photo-viewer[open])) {
+    overflow: hidden;
+  }
+
+  dialog[open] {
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr) auto;
+    width: 100%;
+    max-width: none;
+    height: 100%;
+    max-height: none;
+    padding: clamp(12px, 2vw, 30px);
+    border: none;
+    background: var(--dark);
+    color: var(--paper);
+    font-size: 14px;
+  }
+
+  .toolbar, .caption {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .toolbar {
+    padding-bottom: 12px;
+  }
+
+  .toolbar span {
+    margin-right: auto;
+  }
+
+  .caption {
+    padding-top: 12px;
+  }
+
+  .caption p {
+    flex: 1;
+    max-height: 20dvh;
+    overflow: auto;
+    color: inherit;
+    text-align: center;
+    white-space: pre-line;
+  }
+
+  button, a {
+    min-width: 44px;
+    padding: 0 10px;
+    border: 1px solid #789499;
+    background: transparent;
+    color: inherit;
+    line-height: 42px;
+    text-align: center;
+  }
+
+  button:hover, button[aria-pressed="true"], a:hover {
+    color: var(--dark);
+    background: var(--paper);
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--accent-light);
+    outline-offset: 2px;
+  }
+
+  .viewport {
+    display: flex;
+    min-width: 0;
+    overflow: auto;
+  }
+
+  .viewport :global(picture) {
+    flex: none;
+    width: 100%;
+    height: 100%;
+    margin: auto;
+  }
+
+  .viewport :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+
+  .toolbar:has([aria-pressed="true"]) + .viewport :global(picture) {
+    height: auto;
+  }
+</style>

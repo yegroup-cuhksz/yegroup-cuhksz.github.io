@@ -48,6 +48,8 @@ Biography paragraph. Keep it factual and approved by the person or the PI.
 
 - Required: `slug`, `name`, `role`, `group`, `group_order`, `sort_order`.
 - `chinese`, `email`, `office`, `profile_portrait`, `cv` and `links` are optional.
+- Optional `intro` is one approved sentence shared by the directory card and the profile.
+  Omit it if unavailable and avoid repeating it in the Markdown body.
 - `portrait_alt` is required when `portrait` is set; `profile_portrait_alt` is required when
   `profile_portrait` is set.
 - Use the existing group names: `Principal Investigator`, `Postdoctoral Researchers`,
@@ -84,6 +86,8 @@ Full Markdown description. Use plain paragraphs; do not paste raw HTML.
 
 - Required: `slug`, `title`, `image`, `image_alt`, `summary`, `order`.
 - `location`, `goals`, `links` and `contributions` are optional.
+- Optional `related_publications` and `related_news` arrays link existing paper IDs and
+  published news slugs. Exclude drafts and editorial previews.
 - Omit optional fields entirely when unknown; do not use placeholder values.
 - A new research record appears automatically; no page template edit is needed.
 
@@ -294,8 +298,8 @@ If you have any questions, don’t hesitate to get in touch with us. Contact: Pr
 }
 ```
 
-Add the object to `hero.slides`. The first slide appears first; the carousel rotates every five
-seconds.
+Add the object to `hero.slides`. The first slide is shown by default. Readers can browse the
+others with the arrow buttons. A matching gallery photograph links to its album.
 
 Homepage limits:
 

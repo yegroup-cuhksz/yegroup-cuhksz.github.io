@@ -58,6 +58,10 @@ must be omitted rather than filled with placeholder values. `portrait_alt` is re
 portrait is provided. Prefer a portrait that does not require cropping; the layouts use
 `object-fit: contain` for member images.
 
+An optional plain-text `intro` gives one approved sentence about work or research interests.
+It appears on the People card and above the full biography. Keep that sentence in one place
+and omit the field when there is no approved introduction.
+
 `group` is the heading shown on the People page and `group_order` controls section order. Existing
 group names are “Principal Investigator”, “Postdoctoral Researchers”, “PhD Students”,
 “Undergraduate / BSc Students” and “Administrative / Support Staff”. A new group name requires only
@@ -91,6 +95,10 @@ Add one object to `src/data/publications.json`:
 - `order` is the explicit secondary order within the same year. The pair `(year, order)` must be
   unique.
 - `url` must be the original DOI, journal, arXiv or publisher link.
+- The full list derives DOI or arXiv shortcuts from the recorded URL and otherwise links
+  to the publisher. Copy or expand BibTeX on each entry. Use `Journal volume, page (year)`
+  and comma-separated author names with a final “and”. Abbreviated “et al.” lists export
+  as “and others”. Unrecognised venues are retained as text in a miscellaneous entry.
 - Publications page ordering is `year` descending and then `order` ascending.
 
 ### Featured homepage papers
@@ -139,6 +147,11 @@ Full Markdown description.
 omitted entirely when `contributions` is absent; do not add empty headings. The Research page
 loops over every record, so a new project needs no page edit.
 
+Use optional `related_publications` (publication IDs) and `related_news` (published news slugs)
+to link results. Drafts and editorial previews cannot be selected. The People links use profiles
+that already link to the same experiment URL. Put the longer background and references in the
+Markdown body, which readers can expand below the results.
+
 ## Publishing news
 
 Add an object to `src/data/news.json`. It currently contains one user-requested Solar pp
@@ -184,6 +197,10 @@ to `draft` or remove it before deploying unless the group approves it.
   build fails on unknown references.
 - Optional body text is plain text split into paragraphs on blank lines. Do not paste raw HTML.
 
+News and activity detail pages show linked albums and the source below the summary. A single
+album link displays the photo count. An image links to the original and appears next to the text
+on wide screens or below the body on small screens.
+
 Every published news item also receives a `/news/<slug>/` page, which is included in
 `sitemap.xml`. Remove or keep the record as `draft` while facts and dates are unconfirmed.
 
@@ -220,6 +237,11 @@ Unknown fields, duplicate slugs, invalid categories or statuses, invalid field t
 local images and unknown album references fail validation. `published` means the record is
 editorially visible; it does not by itself prove that an event took place. Drafts never appear on
 the homepage, `/activities/`, detail routes or `sitemap.xml`.
+
+The archive shows today and future dates first (nearest first), past dates next (newest
+first), then undated records. Empty groups are hidden. The cutoff is midnight in Shenzhen.
+The homepage preview uses this order at build time. The archive also refreshes the groups
+when opened with JavaScript on a later day.
 
 The following examples are copyable templates, not real activities. Replace every placeholder
 value before publishing and keep the record as `draft` until the details are confirmed.
@@ -335,8 +357,10 @@ Add an object to `src/data/albums.json`:
   HTML `datetime` attribute.
 - `location`, `description`, `caption` and `credit` are optional and omitted cleanly when absent.
 - Photo order in the array is the display order.
-- Use only local files in `public/assets/images/`. The album page links each photograph to its
-  original local file; no JavaScript lightbox is required.
+- Use only local files in `public/assets/images/`. The album shows uncropped photographs and
+  links back to published reports that list it in `related_albums`. Select a photo to zoom,
+  use arrow keys or swipe to browse, and press Escape to close. Without JavaScript the
+  photo links open the original local files directly.
 
 Albums automatically populate the `/gallery/` cover grid, their album pages and the compact
 homepage preview. Categories with no albums do not appear as empty sections. Do not create an
@@ -376,9 +400,12 @@ and pending group confirmation out of applicant-facing copy.
 
 - Group, institution, school and address details used across pages and metadata.
 - Email, telephone and official university URL.
+- `campusMapUrl` links to university directions on Contact. Keep the `metro` list of
+  lines and station names consistent with that guide.
 - The production domain used for canonicals, Open Graph URLs, the sitemap and robots file.
-- Hero slides: each slide has an image, alt text and optional caption. The homepage rotates
-  through them every five seconds, starting with the first entry.
+- Hero slides: each slide has an image, alt text and optional caption. The first slide appears on
+  load. The previous and next controls change slides manually. When the image belongs to an
+  album, the homepage shows the album title and links to the album with the full caption.
 - `homepage.newsLimit` (1–3, default 3), `homepage.featuredLimit` (currently 5),
   `homepage.galleryPreviewLimit` and `homepage.activityPreviewLimit` (1–3, default 3). Older
   news and activities remain on their respective archive pages.

@@ -7,6 +7,7 @@ import NewsList from '../components/NewsList.astro';
 import GalleryPreview from '../components/GalleryPreview.astro';
 import ActivityList from '../components/ActivityList.astro';
 import LocalImage from '../components/LocalImage.astro';
+import { groupActivities } from '../lib/activityDates';
 import {
   albums,
   assertNewsReferences,
@@ -31,9 +32,14 @@ const openRoleLabel = new Intl.ListFormat('en', { style: 'long', type: 'conjunct
 const researchEntries = (await getCollection('research')).sort(
   (a, b) => a.data.order - b.data.order || a.data.title.localeCompare(b.data.title),
 );
+const slides = settings.hero.slides.map((slide) => ({
+  ...slide,
+  album: albums.find((album) => album.photos.some((photo) => photo.image === slide.image)),
+}));
 const latestNews = publishedNews.slice(0, settings.homepage.newsLimit);
 const albumPreviews = albums.slice(0, settings.homepage.galleryPreviewLimit);
-const activityPreviews = publishedActivities.slice(0, settings.homepage.activityPreviewLimit);
+const { upcoming, past, undated } = groupActivities(publishedActivities, (item) => item.date);
+const activityPreviews = [...upcoming, ...past, ...undated].slice(0, settings.homepage.activityPreviewLimit);
 const memberSlugs = memberEntries.map((entry) => entry.data.slug);
 
 assertNewsReferences(news, {
@@ -60,103 +66,64 @@ const solarPaper = featuredPublications.find((item) => item.id === 'xenonnt-sola
         including the XENONnT and RELICS experiments.
       </p>
       <div class="hero-actions">
-        <a class="button" href="/research/">Explore our research <span aria-hidden="true">→</span></a>
-        <a class="button button-light" href="/people/">Meet the group <span aria-hidden="true">→</span></a>
+        <a class="button" href="/research/">Our research <span aria-hidden="true">→</span></a>
+        <a class="button button-light" href="/opening/">Openings <span aria-hidden="true">→</span></a>
       </div>
     </div>
-    <div class="hero-media">
-      <div
-        class="hero-carousel"
-        id="hero-carousel"
-        data-hero-carousel
-        role="group"
-        aria-roledescription="carousel"
-        aria-label="Group photographs"
-      >
+    <div class="hero-media" data-hero-carousel role="group" aria-roledescription="carousel" aria-label="Group photographs">
+      <div id="hero-carousel" aria-live="polite" aria-atomic="true">
         {
-          settings.hero.slides.map((slide, index) => (
+          slides.map((slide, index) => (
             <figure
-              class:list={['hero-photo', 'hero-slide', { 'is-active': index === 0 }]}
+              class="hero-photo"
               data-hero-slide
               role="group"
               aria-roledescription="slide"
-              aria-label={`${index + 1} of ${settings.hero.slides.length}`}
-              aria-hidden={index === 0 ? 'false' : 'true'}
+              aria-label={`${index + 1} of ${slides.length}`}
+              hidden={index !== 0}
             >
-              <a class="hero-photo-link" href="/gallery/" aria-label="View the gallery">
+              <a class="hero-photo-link" href={slide.album ? `/gallery/${slide.album.slug}/` : '/gallery/'}>
                 <LocalImage
                   src={slide.image}
                   alt={slide.alt}
-                  sizes="(max-width: 820px) 100vw, 48vw"
+                  sizes="(max-width: 820px) 100vw, (max-width: 1296px) 45vw, 560px"
                   loading={index === 0 ? 'eager' : 'lazy'}
                   fetchpriority={index === 0 ? 'high' : 'auto'}
                 />
               </a>
               <figcaption>
-                <span>{slide.caption}</span>
-                <span>Fig. 0{index + 1} / Group</span>
+                <span>{slide.album?.title ?? slide.caption ?? slide.alt}</span>
+                <a href="/people/">Meet the group <span aria-hidden="true">→</span></a>
               </figcaption>
             </figure>
           ))
         }
       </div>
-      {
-        settings.hero.slides.length > 1 && (
-          <div class="hero-controls" data-hero-controls>
-            <div class="hero-dots" role="group" aria-label="Choose a group photograph">
-              {settings.hero.slides.map((slide, index) => (
-                <button
-                  type="button"
-                  class="hero-dot"
-                  data-hero-dot={index}
-                  aria-label={`Show photograph ${index + 1} of ${settings.hero.slides.length}`}
-                  aria-current={index === 0 ? 'true' : undefined}
-                  aria-controls="hero-carousel"
-                >
-                  {index + 1}
-                </button>
-              ))}
-            </div>
-            <div class="hero-controls-actions">
-              <p class="hero-position" data-hero-position aria-live="polite">
-                1 / {settings.hero.slides.length}
-              </p>
-              <button
-                type="button"
-                class="hero-control"
-                data-hero-prev
-                aria-label="Previous photograph"
-                aria-controls="hero-carousel"
-              >
-                ←
-              </button>
-              <button
-                type="button"
-                class="hero-control"
-                data-hero-pause
-                aria-label="Pause slideshow"
-                aria-pressed="false"
-                aria-controls="hero-carousel"
-              >
-                Pause
-              </button>
-              <button
-                type="button"
-                class="hero-control"
-                data-hero-next
-                aria-label="Next photograph"
-                aria-controls="hero-carousel"
-              >
-                →
-              </button>
-            </div>
-          </div>
-        )
-      }
+      {slides.length > 1 && (
+        <div class="hero-controls" hidden data-hero-controls>
+          <button type="button" data-hero-prev aria-label="Previous photograph" aria-controls="hero-carousel">←</button>
+          <span aria-hidden="true" data-hero-position>1 / {slides.length}</span>
+          <button type="button" data-hero-next aria-label="Next photograph" aria-controls="hero-carousel">→</button>
+        </div>
+      )}
     </div>
   </section>
 
-  <section class="section section-alt" aria-labelledby="research-overview-title">
+  {latestNews.length > 0 && (
+    <section class="home-news section-alt" aria-labelledby="latest-news-title">
+      <div class="container">
+        <SectionHeading
+          title="Latest news"
+          id="latest-news-title"
+          linkHref="/news/"
+          linkLabel="All news"
+        />
+        <NewsList items={latestNews} compact />
+      </div>
+    </section>
+  )}
+
+  <section class="section" aria-labelledby="research-overview-title">
     <div class="container">
       <SectionHeading
         eyebrow="Research"
@@ -209,6 +176,19 @@ const solarPaper = featuredPublications.find((item) => item.id === 'xenonnt-sola
     </div>
   </section>
 
+  <section class="section section-alt home-publications" aria-labelledby="featured-publications-title">
+    <div class="container">
+      <SectionHeading
+        eyebrow="Publications"
+        title="Representative papers"
+        id="featured-publications-title"
+        linkHref="/publication/"
+        linkLabel={`All ${publications.length} publications`}
+      />
+      <PublicationList items={featuredPublications} compact />
+    </div>
+  </section>
+
   {
     opening && openRoles.length > 0 && (
       <section class="openings-band" aria-labelledby="openings-band-title">
@@ -234,21 +214,6 @@ const solarPaper = featuredPublications.find((item) => item.id === 'xenonnt-sola
     )
   }
 
-  {
-    latestNews.length > 0 && (
-      <section class="section section-tight container" aria-labelledby="latest-news-title">
-        <SectionHeading
-          eyebrow="Updates"
-          title="Latest news"
-          id="latest-news-title"
-          linkHref="/news/"
-          linkLabel="News archive"
-        />
-        <NewsList items={latestNews} compact />
-      </section>
-    )
-  }
-
   <section class="section home-activities" aria-labelledby="activities-preview-title">
     <div class="container">
       <SectionHeading
@@ -258,11 +223,6 @@ const solarPaper = featuredPublications.find((item) => item.id === 'xenonnt-sola
         linkHref="/activities/"
         linkLabel="View all activities"
       />
-      <p class="activities-preview-intro">
-        The group hosts seminars on campus, gives talks beyond our university, and teaches
-        undergraduate students. Seminars, external talks and undergraduate lectures are collected
-        here.
-      </p>
       {
         activityPreviews.length > 0 ? (
           <ActivityList items={activityPreviews} compact />
@@ -291,19 +251,6 @@ const solarPaper = featuredPublications.find((item) => item.id === 'xenonnt-sola
           </p>
         )
       }
-    </div>
-  </section>
-
-  <section class="section home-publications" aria-labelledby="featured-publications-title">
-    <div class="container">
-      <SectionHeading
-        eyebrow="Publications"
-        title="Representative papers"
-        id="featured-publications-title"
-        linkHref="/publication/"
-        linkLabel={`All ${publications.length} publications`}
-      />
-      <PublicationList items={featuredPublications} compact />
     </div>
   </section>
 

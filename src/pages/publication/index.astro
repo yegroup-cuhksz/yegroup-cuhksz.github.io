@@ -14,7 +14,8 @@ import { publications } from '../../lib/content';
     <p class="lead">
       The complete list contains {publications.length} publications with substantial contributions
       from our group, ordered by publication year from newest to oldest. Representative papers
-      selected for the homepage are highlighted.
+      selected for the homepage are highlighted. BibTeX entries use the author lists shown here,
+      including abbreviated collaboration lists.
     </p>
   </div>
 
@@ -23,3 +24,24 @@ import { publications } from '../../lib/content';
     <PublicationList items={publications} controls />
   </div>
 </BaseLayout>
+
+<script>
+  for (const button of document.querySelectorAll<HTMLButtonElement>('[data-copy-citation]')) {
+    const tools = button.parentElement!;
+    const details = tools.querySelector('details')!;
+    const citation = details.querySelector('pre')!;
+    const status = tools.querySelector('[role="status"]')!;
+    button.hidden = false;
+    button.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(citation.textContent ?? '');
+        status.textContent = 'Copied';
+      } catch {
+        details.open = true;
+        citation.focus();
+        window.getSelection()?.selectAllChildren(citation);
+        status.textContent = 'Use your device’s copy command.';
+      }
+    });
+  }
+</script>

@@ -59,6 +59,7 @@ const members = defineCollection({
       name: z.string().min(1),
       chinese: z.string().min(1).optional(),
       role: z.string().min(1),
+      intro: z.string().trim().min(1).optional(),
       group: z.string().min(1),
       group_order: z.number().int().nonnegative(),
       sort_order: z.number().int().nonnegative(),
@@ -103,6 +104,8 @@ const research = defineCollection({
       order: z.number().int().nonnegative(),
       goals: z.array(z.string().min(1)).optional(),
       contributions: z.array(z.string().min(1)).optional(),
+      related_publications: z.array(slug).min(1).optional(),
+      related_news: z.array(slug).min(1).optional(),
       links: z.array(link).optional(),
     })
     .strict(),

@@ -9,6 +9,13 @@ order: 1
 goals:
   - Search for weakly interacting massive particle (WIMP) dark matter with a large, low-background liquid xenon time projection chamber.
   - Constrain other new physics, including axions and the neutrino magnetic moment.
+related_publications:
+  - xenonnt-light-dark-matter-2025
+  - xenonnt-solar-cevns-2024
+  - xenonnt-first-dark-matter-2023
+  - xenonnt-new-physics-2022
+related_news:
+  - xenonnt-solar-pp-preview
 links:
   - label: XENONnT website
     url: https://xenonexperiment.org/

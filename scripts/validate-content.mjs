@@ -293,6 +293,8 @@ if (settings) {
       'phone',
       'address',
       'universityUrl',
+      'campusMapUrl',
+      'metro',
       'homepage',
       'hero',
       'socialImage',
@@ -312,6 +314,8 @@ if (settings) {
   }
   requireString(settings, 'domain', 'settings.json', { url: true });
   requireString(settings, 'universityUrl', 'settings.json', { url: true });
+  requireString(settings, 'campusMapUrl', 'settings.json', { url: true });
+  requireArray(settings, 'metro', 'settings.json');
   if (!validEmail(settings.email)) fail('settings.json.email: must be a valid email address');
   const dial = typeof settings.phone === 'string' ? phoneDial(settings.phone) : '';
   if (!dial) {
@@ -514,6 +518,7 @@ for (const filename of memberFiles) {
       'name',
       'chinese',
       'role',
+      'intro',
       'group',
       'group_order',
       'sort_order',
@@ -537,6 +542,7 @@ for (const filename of memberFiles) {
   }
   requireString(data, 'name', fileLabel);
   requireString(data, 'role', fileLabel);
+  if (data.intro !== undefined) requireString(data, 'intro', fileLabel);
   requireString(data, 'group', fileLabel);
   requireNumber(data, 'group_order', fileLabel, { integer: true, min: 0 });
   requireNumber(data, 'sort_order', fileLabel, { integer: true, min: 0 });
@@ -581,7 +587,8 @@ for (const filename of listMarkdown('research')) {
   const { data, body } = parseMarkdownFile(path.join('research', filename));
   checkKeys(
     data,
-    ['slug', 'title', 'image', 'image_alt', 'summary', 'location', 'order', 'goals', 'contributions', 'links'],
+    ['slug', 'title', 'image', 'image_alt', 'summary', 'location', 'order', 'goals', 'contributions', 'links',
+      'related_publications', 'related_news'],
     fileLabel,
   );
   if (requireString(data, 'slug', fileLabel, { pattern: slugPattern })) {
@@ -600,6 +607,17 @@ for (const filename of listMarkdown('research')) {
   if (data.location !== undefined) requireString(data, 'location', fileLabel);
   for (const key of ['goals', 'contributions']) {
     if (data[key] !== undefined) requireArray(data, key, fileLabel);
+  }
+  for (const key of ['related_publications', 'related_news']) {
+    if (data[key] === undefined || !requireArray(data, key, fileLabel)) continue;
+    if (new Set(data[key]).size !== data[key].length) fail(`${fileLabel}: duplicate ${key} entry`);
+    for (const id of data[key]) {
+      const valid = key === 'related_publications'
+        ? publicationIds.has(id)
+        : Array.isArray(news) && news.some((item) =>
+            item?.slug === id && item.status === 'published' && !item.editorial_preview);
+      if (!valid) fail(`${fileLabel}.${key}: unknown or unpublished reference "${id}"`);
+    }
   }
   if (data.links !== undefined) {
     if (!Array.isArray(data.links)) fail(`${fileLabel}: links must be an array`);

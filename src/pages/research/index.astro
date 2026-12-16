@@ -2,7 +2,9 @@
 import { getCollection, render } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import LocalImage from '../../components/LocalImage.astro';
+import { publicationById, publishedNews } from '../../lib/content';
 
+const members = await getCollection('members');
 const entries = (await getCollection('research')).sort(
   (a, b) => a.data.order - b.data.order || a.data.title.localeCompare(b.data.title),
 );
@@ -10,6 +12,13 @@ const rendered = await Promise.all(
   entries.map(async (entry) => ({
     entry,
     Content: (await render(entry)).Content,
+    papers: (entry.data.related_publications ?? [])
+      .map((id) => publicationById.get(id))
+      .filter((paper) => paper !== undefined),
+    reports: publishedNews.filter((item) =>
+      !item.editorial_preview && entry.data.related_news?.includes(item.slug)),
+    profiles: members.filter((member) => member.data.links?.some((link) =>
+      entry.data.links?.some((projectLink) => projectLink.url === link.url))),
   })),
 );
 ---
@@ -20,11 +29,10 @@ const rendered = await Promise.all(
 >
   <div class="container page-intro">
     <p class="eyebrow">Research</p>
-    <h1>Experiments built to answer fundamental questions.</h1>
+    <h1>Our experiments.</h1>
     <p class="lead">
       The group works on the physics, analysis and detector technology behind large
-      low-background experiments. Each project below sets out its scientific context, goals and
-      references.
+      low-background experiments. Explore each experiment’s goals, results and publications.
     </p>
     <nav class="anchor-links" aria-label="Research projects">
       {rendered.map(({ entry }) => <a href={`#${entry.data.slug}`}>{entry.data.title}</a>)}
@@ -33,8 +41,12 @@ const rendered = await Promise.all(
 
   <div class="container research-list">
     {
-      rendered.map(({ entry, Content }) => (
+      rendered.map(({ entry, Content, papers, reports, profiles }) => (
         <section class="research-entry" id={entry.data.slug} aria-labelledby={`${entry.data.slug}-title`}>
+          <div class="prose project-heading">
+            <h2 id={`${entry.data.slug}-title`}>{entry.data.title}</h2>
+            <p class="project-summary">{entry.data.summary}</p>
+          </div>
           <aside class="research-aside">
             <div class="research-logo">
               <LocalImage
@@ -56,9 +68,13 @@ const rendered = await Promise.all(
                 ))}
               </div>
             )}
+            <div class="research-links">
+              <p class="eyebrow">People</p>
+              {profiles.map(({ data }) => <a href={`/${data.slug}/`}>{data.name} →</a>)}
+              <a href="/people/">Meet the group →</a>
+            </div>
           </aside>
-          <article class="prose">
-            <h2 id={`${entry.data.slug}-title`}>{entry.data.title}</h2>
+          <div class="prose">
             {entry.data.goals && entry.data.goals.length > 0 && (
               <div class="research-goals">
                 <h3>Research goals</h3>
@@ -67,7 +83,6 @@ const rendered = await Promise.all(
                 </ul>
               </div>
             )}
-            <Content />
             {entry.data.contributions && entry.data.contributions.length > 0 && (
               <div class="contributions">
                 <h3>Group contributions</h3>
@@ -76,7 +91,30 @@ const rendered = await Promise.all(
                 </ul>
               </div>
             )}
-          </article>
+            {reports.length > 0 && (
+              <>
+                <h3>Research news</h3>
+                {reports.map((item) => <p><a href={`/news/${item.slug}/`}>{item.title} →</a></p>)}
+              </>
+            )}
+            {papers.length > 0 && (
+              <>
+                <h3>Related publications</h3>
+                <ul class="project-papers">
+                  {papers.map((paper) => (
+                    <li>
+                      <span>{paper.year}</span>
+                      <a href={`/publication/#${paper.id}`}>{paper.title}</a>
+                    </li>
+                  ))}
+                </ul>
+              </>
+            )}
+            <details class="project-background">
+              <summary>Experiment background and references</summary>
+              <Content />
+            </details>
+          </div>
         </section>
       ))
     }
