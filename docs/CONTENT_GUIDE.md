@@ -95,6 +95,10 @@ Add one object to `src/data/publications.json`:
 - `order` is the explicit secondary order within the same year. The pair `(year, order)` must be
   unique.
 - `url` must be the original DOI, journal, arXiv or publisher link.
+- The full list derives DOI or arXiv shortcuts from the recorded URL and otherwise links
+  to the publisher. Copy or expand BibTeX on each entry. Use `Journal volume, page (year)`
+  and comma-separated author names with a final “and”. Abbreviated “et al.” lists export
+  as “and others”. Unrecognised venues are retained as text in a miscellaneous entry.
 - Publications page ordering is `year` descending and then `order` ascending.
 
 ### Featured homepage papers

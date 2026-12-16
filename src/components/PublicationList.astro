@@ -1,5 +1,6 @@
 ---
 import type { Publication } from '../lib/content';
+import { citation } from '../lib/citation';
 import { publicationYears } from '../lib/content';
 
 interface Props {
@@ -20,7 +21,7 @@ const yearOptions = publicationYears.filter((year) => items.some((item) => item.
         <input
           id="publication-search"
           type="search"
-          placeholder="Title, author or venue"
+          placeholder="Title, author, venue or DOI"
           autocomplete="off"
           data-publication-search
         />
@@ -44,25 +45,41 @@ const yearOptions = publicationYears.filter((year) => items.some((item) => item.
 
 <ol class:list={['publication-list', { compact }]} data-publication-list>
   {
-    items.map((item) => (
-      <li
-        class="publication-row"
-        id={item.id}
-        data-publication
-        data-year={item.year}
-        data-search={`${item.title} ${item.authors} ${item.venue} ${item.year} ${item.id}`.toLowerCase()}
-      >
-        <p class="publication-year">{item.year}</p>
-        <div class="publication-content">
-          {item.featured && !compact && <span class="publication-badge">Representative paper</span>}
-          <h3>
-            <a href={item.url} rel="noopener noreferrer">{item.title}</a>
-          </h3>
-          <p class="publication-authors">{item.authors}</p>
-          <p class="publication-venue">{item.venue}</p>
-        </div>
-      </li>
-    ))
+    items.map((item) => {
+      const reference = !compact && citation(item);
+      return (
+        <li
+          class="publication-row"
+          id={item.id}
+          data-publication
+          data-year={item.year}
+          data-search={`${item.title} ${item.authors} ${item.venue} ${item.year} ${item.id} ${item.url}`.toLowerCase()}
+        >
+          <p class="publication-year">{item.year}</p>
+          <div class="publication-content">
+            {item.featured && !compact && <span class="publication-badge">Representative paper</span>}
+            <h3>
+              <a href={item.url} rel="noopener noreferrer">{item.title}</a>
+            </h3>
+            <p class="publication-authors">{item.authors}</p>
+            <p class="publication-venue">{item.venue}</p>
+            {reference && (
+              <div class="reference-tools">
+                <a href={reference.href} rel="noopener noreferrer">
+                  {reference.label} <span aria-hidden="true">↗</span>
+                </a>
+                <button type="button" data-copy-citation hidden>Copy BibTeX</button>
+                <details>
+                  <summary>View BibTeX</summary>
+                  <pre tabindex="0">{reference.bibtex}</pre>
+                </details>
+                <span role="status"></span>
+              </div>
+            )}
+          </div>
+        </li>
+      );
+    })
   }
 </ol>
 
