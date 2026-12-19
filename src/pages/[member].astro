@@ -21,6 +21,7 @@ export async function getStaticPaths() {
 const { member } = Astro.props;
 const { Content } = await render(member);
 const portrait = member.data.profile_portrait ?? member.data.portrait;
+const portraitPosition = portrait === member.data.portrait ? member.data.portrait_position : undefined;
 const portraitAlt =
   member.data.profile_portrait_alt ??
   member.data.portrait_alt ??
@@ -40,7 +41,7 @@ const portraitAlt =
     <aside class="profile-aside">
       {
         portrait ? (
-          <div class="profile-photo">
+          <div class="profile-photo" style={portraitPosition && { '--portrait-position': portraitPosition }}>
             <LocalImage
               src={portrait}
               alt={portraitAlt}
