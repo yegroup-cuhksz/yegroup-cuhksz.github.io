@@ -12,7 +12,12 @@ const initial = data.name.charAt(0);
 ---
 
 <article class="member-card">
-  <a class="member-photo" href={`/${data.slug}/`} aria-label={`Profile of ${data.name}`}>
+  <a
+    class="member-photo"
+    href={`/${data.slug}/`}
+    aria-label={`Profile of ${data.name}`}
+    style={data.portrait_position && { '--portrait-position': data.portrait_position }}
+  >
     {data.portrait ? (
       <LocalImage
         src={data.portrait}
