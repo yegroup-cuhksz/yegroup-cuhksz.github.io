@@ -49,7 +49,9 @@ const reports = publishedNews.filter((item) =>
           </a>
           {(photo.caption || photo.credit) && (
             <figcaption>
-              {photo.caption}
+              {photo.caption?.split('\n').map((line, index) => (
+                <>{index > 0 && <br />}{line}</>
+              ))}
               {photo.credit && <span class="photo-credit">Credit: {photo.credit}</span>}
             </figcaption>
           )}

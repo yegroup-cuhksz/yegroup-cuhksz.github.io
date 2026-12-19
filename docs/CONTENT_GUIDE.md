@@ -360,6 +360,8 @@ Add an object to `src/data/albums.json`:
   known components (`2025`, `January 2025` or `10 January 2025`) and uses the same value in the
   HTML `datetime` attribute.
 - `location`, `description`, `caption` and `credit` are optional and omitted cleanly when absent.
+- Use `\n` in a JSON caption to put each row of a group photo on its own line in the album
+  and the photo viewer.
 - Photo order in the array is the display order.
 - Use only local files in `public/assets/images/`. The album shows uncropped photographs and
   links back to published reports that list it in `related_albums`. Select a photo to zoom,
