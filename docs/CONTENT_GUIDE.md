@@ -55,8 +55,12 @@ Biography paragraphs in Markdown.
 
 Required fields: `slug`, `name`, `role`, `group`, `group_order`, `sort_order`. Optional fields
 must be omitted rather than filled with placeholder values. `portrait_alt` is required whenever a
-portrait is provided. Prefer a portrait that does not require cropping; the layouts use
-`object-fit: contain` for member images.
+portrait is provided. People cards fill a 4:5 frame on desktop and mobile. The default
+crop is centred horizontally and slightly above centre vertically (`50% 40%`).
+To adjust a card, set `portrait_position` to two whole percentages from 0 to 100,
+horizontal first, for example `"36% 50%"`. Lower values favour the left or top.
+Check the framing at both widths. This setting requires `portrait` and affects only
+the directory. Profile pages retain `object-fit: contain`. Leave the original file intact.
 
 An optional plain-text `intro` gives one approved sentence about work or research interests.
 It appears on the People card and above the full biography. Keep that sentence in one place

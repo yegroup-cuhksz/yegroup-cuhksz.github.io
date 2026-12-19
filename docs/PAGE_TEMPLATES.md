@@ -52,6 +52,8 @@ Biography paragraph. Keep it factual and approved by the person or the PI.
   Omit it if unavailable and avoid repeating it in the Markdown body.
 - `portrait_alt` is required when `portrait` is set; `profile_portrait_alt` is required when
   `profile_portrait` is set.
+- With a `portrait`, optionally set `portrait_position: "36% 50%"` to adjust the 4:5 People
+  card. Omit it to use the default `50% 40%`. Profile pages keep their original framing.
 - Use the existing group names: `Principal Investigator`, `Postdoctoral Researchers`,
   `PhD Students`, `Undergraduate / BSc Students`, `Administrative / Support Staff`.
 - Do not use a slug that collides with a static route such as `people`, `research`, `news` or

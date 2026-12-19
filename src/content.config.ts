@@ -67,6 +67,7 @@ const members = defineCollection({
       office: z.string().min(1).optional(),
       portrait: localImage.optional(),
       portrait_alt: z.string().min(1).optional(),
+      portrait_position: z.string().regex(/^(?:100|[1-9]?\d)% (?:100|[1-9]?\d)%$/).optional(),
       profile_portrait: localImage.optional(),
       profile_portrait_alt: z.string().min(1).optional(),
       cv: localDocument.optional(),
@@ -79,6 +80,13 @@ const members = defineCollection({
           code: z.ZodIssueCode.custom,
           path: ['portrait_alt'],
           message: 'portrait_alt is required when portrait is set',
+        });
+      }
+      if (data.portrait_position && !data.portrait) {
+        ctx.addIssue({
+          code: z.ZodIssueCode.custom,
+          path: ['portrait_position'],
+          message: 'portrait_position requires a portrait',
         });
       }
       if (data.profile_portrait && !data.profile_portrait_alt) {

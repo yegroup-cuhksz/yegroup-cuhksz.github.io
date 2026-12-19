@@ -526,6 +526,7 @@ for (const filename of memberFiles) {
       'office',
       'portrait',
       'portrait_alt',
+      'portrait_position',
       'profile_portrait',
       'profile_portrait_alt',
       'cv',
@@ -553,6 +554,10 @@ for (const filename of memberFiles) {
     requireString(data, 'portrait_alt', fileLabel);
   } else if (data.portrait_alt !== undefined) {
     fail(`${fileLabel}: portrait_alt must be omitted when portrait is omitted`);
+  }
+  if (data.portrait_position !== undefined) {
+    if (!data.portrait) fail(`${fileLabel}: portrait_position requires a portrait`);
+    requireString(data, 'portrait_position', fileLabel, { pattern: /^(?:100|[1-9]?\d)% (?:100|[1-9]?\d)%$/ });
   }
   if (data.profile_portrait !== undefined) {
     checkImage(data.profile_portrait, `${fileLabel}: profile_portrait`);

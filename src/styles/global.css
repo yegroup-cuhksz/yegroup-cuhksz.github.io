@@ -1329,20 +1329,22 @@ ol {
 .member-photo {
   position: relative;
   display: grid;
-  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  width: 100%;
   overflow: hidden;
-  aspect-ratio: 4 / 4.6;
+  aspect-ratio: 4 / 5;
   place-items: center;
   background: var(--paper-deep);
 }
 
 .member-photo img {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
-  object-fit: contain;
+  object-fit: cover;
+  object-position: var(--portrait-position, 50% 40%);
 }
 
-.member-photo picture,
 .profile-photo picture {
   display: grid;
   grid-template: minmax(0, 1fr) / minmax(0, 1fr);
@@ -2724,10 +2726,6 @@ ol {
     grid-template-columns: 32% minmax(0, 1fr);
     gap: 16px;
     align-items: start;
-  }
-
-  .member-photo {
-    aspect-ratio: 3 / 4;
   }
 
   .member-intro {

@@ -10,6 +10,7 @@ email: zixichen@link.cuhk.edu.cn
 office: Rx618
 portrait: /assets/images/profile_photo/zixichen-e1747299946193.jpg
 portrait_alt: Portrait of Zixi Chen.
+portrait_position: "36% 50%"
 ---
 
 ## Education
